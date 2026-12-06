@@ -1,0 +1,169 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXUS — AI Forex Scanner, MT5 Bridge & Community Hub</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-overlay"></div>
+
+  <!-- Top Navigation & System Status -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo-dot"></span>
+      <h1>NEXUS <span class="badge">AI + MT5</span></h1>
+    </div>
+
+    <!-- Voice Command Bar -->
+    <div class="voice-bar">
+      <button id="voice-mic-btn" class="mic-btn" type="button" title="Click and speak a command">
+        🎤 <span id="voice-status">Voice Command</span>
+      </button>
+    </div>
+
+    <div class="status-group">
+      <span id="api-status" class="status-pill offline">API: Checking...</span>
+      <span id="mt5-status" class="status-pill mt5">MT5: Ready</span>
+      <span id="credits-display" class="status-pill credits">Credits: 0</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Left Column: 3-Bot Paid Scanner + AI + MT5 -->
+    <section class="panel scanner-panel">
+      <div class="panel-header">
+        <h2>3-Bot AI Market Scanner</h2>
+        <p class="subtitle">Speak a command (e.g., <em>"Scan Gold"</em>) or select a pair below.</p>
+      </div>
+
+      <!-- Access Token & Payment Bar -->
+      <div class="token-box">
+        <input type="text" id="scan-token" placeholder="Enter Scan Token (e.g. NEXUS-TRIAL-123)" value="NEXUS-TRIAL-123" />
+        <button id="buy-credits-btn" class="btn-secondary" type="button">+ Buy Credits</button>
+      </div>
+
+      <!-- Pair Selector & Scan Trigger -->
+      <div class="scan-controls">
+        <select id="pair-select">
+          <option value="EUR/USD">EUR/USD</option>
+          <option value="GBP/USD">GBP/USD</option>
+          <option value="USD/JPY">USD/JPY</option>
+          <option value="XAU/USD">XAU/USD (Gold)</option>
+          <option value="GBP/JPY">GBP/JPY</option>
+          <option value="USD/CAD">USD/CAD</option>
+        </select>
+        <button id="run-scan-btn" class="btn-primary" type="button">Run Paid Scan (1 Credit)</button>
+      </div>
+
+      <!-- Scan Output Area -->
+      <div id="scan-results" class="results-area hidden">
+        <div class="consensus-banner">
+          <div>
+            <span class="label">3-BOT CONSENSUS</span>
+            <h3 id="consensus-text">--</h3>
+          </div>
+          <div class="price-box">
+            <span class="label" id="result-pair">--</span>
+            <strong id="result-price">--</strong>
+          </div>
+        </div>
+
+                <!-- 3 Individual Bot Cards -->
+        <div class="bots-grid" id="bots-grid"></div>
+
+        <!-- Full 3-Day Market Scan Display -->
+        <div class="three-day-section" id="three-day-section">
+          <div class="three-day-header">📅 Full 3-Day Market Scan & Roadmap</div>
+          <div class="three-day-grid" id="three-day-grid"></div>
+        </div>
+
+        <!-- AI Generated Trade Brief -->
+        <div class="ai-box">
+          <div class="ai-header">✨ AI Market Brief & Trade Plan</div>
+          <p id="ai-summary-text">Analyzing market structure...</p>
+        </div>
+
+        <!-- MetaTrader 5 (MT5) Execution Bridge -->
+        <div class="mt5-box">
+          <div class="mt5-top">
+            <div>
+              <strong>MetaTrader 5 (MT5) Terminal Bridge</strong>
+              <span class="mt5-sub">Push this signal directly to your MT5 Expert Advisor</span>
+            </div>
+            <button id="send-mt5-btn" class="btn-mt5" type="button">⚡ Execute on MT5</button>
+          </div>
+          <div class="mt5-inputs">
+            <input type="text" id="mt5-account-id" placeholder="MT5 Account ID (e.g. 50129482)" />
+            <input type="number" id="mt5-lot-size" step="0.01" value="0.10" placeholder="Lot Size" />
+          </div>
+          <p id="mt5-feedback" class="mt5-feedback"></p>
+        </div>
+
+        <!-- One-Click Share to Community -->
+        <button id="share-scan-btn" class="btn-share" type="button">
+          Share Verified Scan to Community Discussion
+        </button>
+      </div>
+
+      <p class="disclaimer">
+        Disclaimer: NEXUS provides AI and algorithmic technical scans for informational purposes only, not financial advice. Always manage risk.
+      </p>
+    </section>
+
+    <!-- Right Column: Community Discussion Hub -->
+    <section class="panel community-panel">
+      <div class="panel-header">
+        <h2>Traders Discussion Hub</h2>
+        <p class="subtitle">Post setups, share verified scans, and reply to fellow traders.</p>
+      </div>
+
+      <!-- Post New Setup Form -->
+      <form id="community-form" class="post-form">
+        <div class="form-row">
+          <input type="text" id="post-username" placeholder="Your Trader Name" required />
+          <select id="post-pair">
+            <option value="EUR/USD">EUR/USD</option>
+            <option value="GBP/USD">GBP/USD</option>
+            <option value="USD/JPY">USD/JPY</option>
+            <option value="XAU/USD">XAU/USD</option>
+          </select>
+          <select id="post-direction">
+            <option value="BUY">BUY</option>
+            <option value="SELL">SELL</option>
+          </select>
+        </div>
+        <textarea id="post-comment" rows="2" placeholder="Start a discussion or share your entry/SL levels..." required></textarea>
+        <input type="hidden" id="verified-consensus-input" value="" />
+        <button type="submit" class="btn-primary">Post to Discussion Hub</button>
+      </form>
+
+      <!-- Live Discussion Feed -->
+      <div id="community-feed" class="feed-list">
+        <div class="empty-state">Loading community discussions...</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Payment Modal -->
+  <div id="payment-modal" class="modal hidden">
+    <div class="modal-content">
+      <h3>Top Up Scan Credits</h3>
+      <p>Select a scan package to receive an instant access token:</p>
+      <div class="packages">
+        <button class="pkg-btn" data-credits="5" data-price="KES 300 / $3">5 Scans — KES 300 ($3)</button>
+        <button class="pkg-btn" data-credits="20" data-price="KES 1,000 / $10">20 Scans — KES 1,000 ($10)</button>
+        <button class="pkg-btn" data-credits="50" data-price="KES 2,000 / $20">50 Scans — KES 2,000 ($20)</button>
+      </div>
+      <p id="payment-status-msg" class="payment-msg"></p>
+      <button id="close-modal-btn" class="btn-secondary" type="button">Close</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
